@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Manage customers{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">CUSTOMER DIRECTORY</span><h1>Customers</h1><p>Registered accounts and their support activity.</p></div></section>
+<section class="content-section"><div class="section-title-row"><div><h2>All customers <span class="count-pill">{{ customers|length }}</span></h2></div></div>
+{% if customers %}<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Email</th><th>Joined</th><th>Conversations</th><th>Tickets</th></tr></thead><tbody>{% for customer in customers %}<tr><td><strong>{{ customer.name }}</strong><small class="table-subtext">Customer #{{ customer.customer_id }}</small></td><td>{{ customer.email }}</td><td>{{ customer.created_at.strftime('%b %d, %Y') }}</td><td>{{ customer.conversation_count }}</td><td>{{ customer.ticket_count }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="subtle-empty">No customers have registered yet.</div>{% endif %}
+</section>
+{% endblock %}

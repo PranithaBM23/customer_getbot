@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Chat with support{% endblock %}
+{% block head %}<script src="{{ url_for('static', filename='js/chatbot.js') }}" defer></script>{% endblock %}
+{% block content %}
+<section class="chat-page">
+  <div class="chat-intro"><a class="back-link" href="{{ url_for('customer_dashboard') }}">← My support</a><span class="eyebrow">CONVERSATION #{{ conversation.conversation_id }}</span><h1>How can we help?</h1><p>Ask a question in your own words. You can request a human agent at any time.</p></div>
+  <div class="chat-shell" id="chat-app" data-conversation-id="{{ conversation.conversation_id }}">
+    <div class="chat-header"><div class="avatar">B</div><div class="chat-header-copy"><strong>Bluebird Support</strong><small><span class="status-dot"></span> Here to help</small></div><span class="secure-label">● Secure conversation</span></div>
+    <div class="message-list" id="message-list" aria-live="polite" aria-label="Conversation messages">
+      {% for message in messages %}
+      <article class="message message-{{ message.sender }}">
+        <div class="message-avatar">{% if message.sender == 'customer' %}{{ session.get('name', 'Y')[0]|upper }}{% elif message.sender == 'agent' %}A{% else %}B{% endif %}</div>
+        <div class="message-content"><div class="message-meta"><strong>{% if message.sender == 'customer' %}You{% elif message.sender == 'agent' %}Support agent{% else %}Bluebird assistant{% endif %}</strong><time>{{ message.created_at.strftime('%b %d, %I:%M %p') }}</time></div><div class="message-text">{{ message.message_text }}</div>{% if message.sender == 'customer' and message.detected_intent %}<small class="intent-label">Detected: {{ message.detected_intent|replace('_', ' ') }}</small>{% endif %}</div>
+      </article>
+      {% else %}
+      <div class="chat-welcome"><div class="welcome-spark">✦</div><h3>Hi {{ session.get('name') }}!</h3><p>Tell me what you need help with. For example, “Where is my order?”</p></div>
+      {% endfor %}
+      <div class="typing-indicator" id="typing-indicator" hidden><span></span><span></span><span></span><small>Bluebird is typing</small></div>
+    </div>
+    <form class="chat-composer" id="chat-form">
+      <label class="sr-only" for="chat-message">Your message</label>
+      <textarea id="chat-message" name="message" rows="1" maxlength="2000" placeholder="Write your message…" required></textarea>
+      <div class="composer-footer"><span>Never share passwords or card details.</span><button class="button button-primary send-button" type="submit">Send <span>↑</span></button></div>
+    </form>
+    <div class="chat-error" id="chat-error" role="alert" hidden></div>
+  </div>
+</section>
+{% endblock %}

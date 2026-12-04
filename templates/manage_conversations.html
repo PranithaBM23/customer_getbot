@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Manage conversations{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">CUSTOMER HISTORY</span><h1>Conversations</h1><p>Review saved customer messages, chatbot replies and detected intent.</p></div></section>
+<section class="content-section">
+{% if conversations %}<div class="table-wrap"><table><thead><tr><th>Conversation</th><th>Customer</th><th>Latest message</th><th>Status</th><th>Started</th><th></th></tr></thead><tbody>
+{% for conversation in conversations %}<tr><td>#{{ conversation.conversation_id }}</td><td>{{ conversation.customer_name }}<small class="table-subtext">{{ conversation.customer_email }}</small></td><td class="truncate-cell">{{ conversation.last_message or 'No messages yet' }}</td><td><span class="badge badge-{{ conversation.status|lower|replace(' ', '-') }}">{{ conversation.status }}</span></td><td>{{ conversation.created_at.strftime('%b %d, %Y') }}</td><td><a class="table-link" href="{{ url_for('admin_conversation', conversation_id=conversation.conversation_id) }}">View history →</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="subtle-empty">No conversations have been started yet.</div>{% endif %}
+</section>
+{% endblock %}

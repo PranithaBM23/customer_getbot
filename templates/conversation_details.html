@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Conversation #{{ conversation.conversation_id }}{% endblock %}
+{% block content %}
+<section class="page-heading"><div><a class="back-link" href="{% if admin_view %}{{ url_for('manage_tickets') }}{% elif agent_view|default(false) %}{{ url_for('agent_dashboard') }}{% else %}{{ url_for('customer_dashboard') }}{% endif %}">← Back</a><span class="eyebrow">CONVERSATION #{{ conversation.conversation_id }}</span><h1>Conversation history</h1><p>Status: <span class="badge badge-{{ conversation.status|lower|replace(' ', '-') }}">{{ conversation.status }}</span>{% if conversation.customer_name is defined %} · {{ conversation.customer_name }} ({{ conversation.customer_email }}){% endif %}</p></div></section>
+{% if ticket is defined %}<section class="ticket-detail-card"><div><span class="eyebrow">SUPPORT TICKET</span><h2>{{ ticket.ticket_id }} · {{ ticket.priority }} priority</h2><p>{{ ticket.issue_description }}</p></div><span class="badge badge-{{ ticket.status|lower|replace(' ', '-') }}">{{ ticket.status }}</span></section>{% endif %}
+<section class="content-section history-section">
+  {% if messages %}
+    <div class="history-list">
+    {% for message in messages %}<article class="history-message"><div class="history-topline"><strong class="sender-{{ message.sender }}">{% if message.sender == 'customer' %}Customer{% elif message.sender == 'agent' %}Support agent{% else %}Chatbot{% endif %}</strong><time>{{ message.created_at.strftime('%b %d, %Y · %I:%M %p') }}</time></div><p>{{ message.message_text }}</p>{% if message.detected_intent %}<small>Intent: {{ message.detected_intent|replace('_', ' ') }}</small>{% endif %}</article>{% endfor %}
+    </div>
+  {% else %}<div class="empty-state"><h3>No messages yet</h3></div>{% endif %}
+</section>
+{% if agent_view|default(false) %}
+<section class="content-section reply-panel"><h2>Reply to customer</h2><form method="post" action="{{ url_for('agent_reply', ticket_id=ticket.ticket_id) }}" class="form-stack"><input type="hidden" name="_csrf_token" value="{{ csrf_token }}"><label>Your reply<textarea name="message" rows="4" maxlength="2000" required placeholder="Write a helpful response…"></textarea></label><div class="form-inline"><label>Ticket status<select name="status"><option {% if ticket.status == 'Open' %}selected{% endif %}>Open</option><option {% if ticket.status == 'In Progress' %}selected{% endif %}>In Progress</option><option {% if ticket.status == 'Resolved' %}selected{% endif %}>Resolved</option></select></label><button class="button button-primary" type="submit">Send reply</button></div></form></section>
+{% endif %}
+{% endblock %}

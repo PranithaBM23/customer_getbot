@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-aside"><span class="eyebrow">SUPPORT, MADE PERSONAL</span><h1>Let’s get you the help you need.</h1><p>Create an account to keep your conversations and support tickets together.</p><div class="aside-decoration">B</div></div>
+  <div class="auth-card"><span class="eyebrow">CUSTOMER ACCOUNT</span><h2>Create your account</h2><p class="muted">It only takes a moment.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      <label>Full name<input name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Your name"></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="10" aria-describedby="password-hint"><small id="password-hint">Use at least 10 characters.</small></label>
+      <button class="button button-primary button-full" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

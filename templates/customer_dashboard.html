@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My support{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">YOUR SUPPORT SPACE</span><h1>Welcome, {{ session.get('name') }}</h1><p>Pick up a past conversation or start something new.</p></div><a class="button button-primary" href="{{ url_for('new_chat') }}">Start a chat <span>→</span></a></section>
+<section class="content-section">
+  <div class="section-title-row"><div><h2>Your conversations</h2><p class="muted">Your support history is saved here.</p></div></div>
+  {% if conversations %}
+  <div class="table-wrap"><table><thead><tr><th>Conversation</th><th>Latest message</th><th>Status</th><th>Started</th><th></th></tr></thead><tbody>
+  {% for item in conversations %}<tr><td>#{{ item.conversation_id }}</td><td class="truncate-cell">{{ item.last_message or 'No messages yet' }}</td><td><span class="badge badge-{{ item.status|lower }}">{{ item.status }}</span></td><td>{{ item.created_at.strftime('%b %d, %Y') }}</td><td><a class="table-link" href="{{ url_for('chat', conversation_id=item.conversation_id) }}">Open chat →</a></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><div class="empty-icon">✦</div><h3>No conversations yet</h3><p>Start a chat and we’ll be happy to help.</p><a class="button button-primary" href="{{ url_for('new_chat') }}">Start a chat</a></div>{% endif %}
+</section>
+<section class="content-section">
+  <div class="section-title-row"><div><h2>Support tickets</h2><p class="muted">Follow the status of requests sent to our team.</p></div></div>
+  {% if tickets %}
+  <div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Issue</th><th>Priority</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>
+  {% for ticket in tickets %}<tr><td class="ticket-id">{{ ticket.ticket_id }}</td><td class="truncate-cell">{{ ticket.issue_description }}</td><td><span class="priority priority-{{ ticket.priority|lower }}">{{ ticket.priority }}</span></td><td><span class="badge badge-{{ ticket.status|lower|replace(' ', '-') }}">{{ ticket.status }}</span></td><td>{{ ticket.updated_at.strftime('%b %d, %Y') }}</td><td><a class="table-link" href="{{ url_for('customer_conversation', conversation_id=ticket.conversation_id) }}">View conversation →</a></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="subtle-empty">No support tickets. If you need a person, just ask the chatbot.</div>{% endif %}
+</section>
+{% endblock %}

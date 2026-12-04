@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Customer support{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">CUSTOMER CARE, MADE SIMPLE</span>
+    <h1>Answers when you need them.<br><span>People when you don’t.</span></h1>
+    <p>Get quick help with orders, payments, delivery and more. If your question needs a closer look, we’ll make sure a support agent can pick it up.</p>
+    <div class="button-row">
+      <a class="button button-primary" href="{{ url_for('new_chat') if session.get('role') == 'customer' else url_for('login') }}">Start a chat <span aria-hidden="true">→</span></a>
+      <a class="button button-secondary" href="#about">How it works</a>
+    </div>
+    <div class="trust-note"><span class="status-dot"></span> Support is here to help, anytime</div>
+  </div>
+  <div class="hero-card" aria-label="Example support conversation">
+    <div class="mini-chat-head"><div class="avatar">B</div><div><strong>Bluebird Support</strong><small><span class="status-dot"></span> Online now</small></div><span class="more-dots">···</span></div>
+    <div class="mini-chat-body">
+      <div class="chat-bubble bot-bubble">Hi there! What can I help you with today?</div>
+      <div class="chat-bubble customer-bubble">Could you help me track my order?</div>
+      <div class="chat-bubble bot-bubble">Of course! Share your order number and I’ll point you in the right direction.</div>
+      <div class="mini-time">Today, just now</div>
+    </div>
+    <div class="mini-chat-input">Write your message… <span>↑</span></div>
+    <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+  </div>
+</section>
+<section class="section about-section" id="about">
+  <div class="section-heading"><span class="eyebrow">SUPPORT THAT MOVES WITH YOU</span><h2>A little help goes a long way.</h2><p>Our chatbot handles common questions and keeps your conversation together if a support specialist needs to step in.</p></div>
+  <div class="feature-grid" id="features">
+    <article class="feature-card"><div class="feature-icon icon-blue">✦</div><h3>Quick, useful answers</h3><p>Ask about order tracking, payments, password resets, products and delivery in plain language.</p></article>
+    <article class="feature-card"><div class="feature-icon icon-mint">↗</div><h3>Your conversation, saved</h3><p>Sign in to revisit messages and check the status of your support requests whenever you need.</p></article>
+    <article class="feature-card"><div class="feature-icon icon-peach">♡</div><h3>A human when it matters</h3><p>Unclear or urgent issues can be sent to our support team as a trackable ticket.</p></article>
+  </div>
+</section>
+<section class="contact-banner" id="contact"><div><span class="eyebrow">WE’RE LISTENING</span><h2>Need a hand with something?</h2><p>Start a conversation and we’ll help you find the next step.</p></div><a class="button button-white" href="{{ url_for('new_chat') if session.get('role') == 'customer' else url_for('register') }}">Get support <span aria-hidden="true">→</span></a></section>
+{% endblock %}

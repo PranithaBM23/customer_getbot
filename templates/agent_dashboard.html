@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Assigned tickets{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">AGENT WORKSPACE</span><h1>Your assigned tickets</h1><p>Review the conversation, reply to the customer, and update ticket status.</p></div></section>
+<section class="content-section"><div class="section-title-row"><div><h2>Ticket queue <span class="count-pill">{{ tickets|length }}</span></h2></div></div>
+{% if tickets %}<div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Customer</th><th>Issue</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>{% for ticket in tickets %}<tr><td class="ticket-id">{{ ticket.ticket_id }}</td><td>{{ ticket.customer_name }}<small class="table-subtext">{{ ticket.customer_email }}</small></td><td class="truncate-cell">{{ ticket.issue_description }}</td><td><span class="priority priority-{{ ticket.priority|lower }}">{{ ticket.priority }}</span></td><td><span class="badge badge-{{ ticket.status|lower|replace(' ', '-') }}">{{ ticket.status }}</span></td><td><a class="table-link" href="{{ url_for('agent_ticket', ticket_id=ticket.ticket_id) }}">Open ticket →</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><div class="empty-icon">✓</div><h3>You’re all caught up</h3><p>No tickets are currently assigned to you.</p></div>{% endif %}
+</section>
+{% endblock %}

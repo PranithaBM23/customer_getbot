@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">SUPPORT OPERATIONS</span><h1>Admin dashboard</h1><p>Live overview of customers, conversations and ticket workload.</p></div><a class="button button-primary" href="{{ url_for('manage_tickets') }}">Manage tickets →</a></section>
+<section class="stats-grid">
+  <article class="stat-card"><span class="stat-label">Registered customers</span><strong>{{ stats.customers }}</strong><span class="stat-caption">All customer accounts</span></article>
+  <article class="stat-card"><span class="stat-label">Conversations</span><strong>{{ stats.conversations }}</strong><span class="stat-caption">All support conversations</span></article>
+  <article class="stat-card"><span class="stat-label">Support tickets</span><strong>{{ stats.tickets }}</strong><span class="stat-caption">All created tickets</span></article>
+  <article class="stat-card stat-highlight"><span class="stat-label">Open tickets</span><strong>{{ stats.open }}</strong><span class="stat-caption">Waiting for support</span></article>
+  <article class="stat-card"><span class="stat-label">Escalated conversations</span><strong>{{ stats.escalated }}</strong><span class="stat-caption">Referred to the support team</span></article>
+  <article class="stat-card"><span class="stat-label">Resolved tickets</span><strong>{{ stats.resolved }}</strong><span class="stat-caption">Marked resolved</span></article>
+</section>
+<section class="content-section"><div class="section-title-row"><div><h2>Latest tickets</h2><p class="muted">Review recent customer requests.</p></div><a class="table-link" href="{{ url_for('manage_tickets') }}">View all tickets →</a></div>
+{% if tickets %}<div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Customer</th><th>Issue</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>{% for ticket in tickets %}<tr><td class="ticket-id">{{ ticket.ticket_id }}</td><td>{{ ticket.customer_name }}<small class="table-subtext">{{ ticket.customer_email }}</small></td><td class="truncate-cell">{{ ticket.issue_description }}</td><td><span class="priority priority-{{ ticket.priority|lower }}">{{ ticket.priority }}</span></td><td><span class="badge badge-{{ ticket.status|lower|replace(' ', '-') }}">{{ ticket.status }}</span></td><td><a class="table-link" href="{{ url_for('admin_ticket_detail', ticket_id=ticket.ticket_id) }}">View details →</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="subtle-empty">No tickets have been created yet.</div>{% endif %}</section>
+<section class="content-section"><div class="section-title-row"><div><h2>Conversation activity</h2><p class="muted">Browse recent chatbot conversations, including non-escalated chats.</p></div><a class="table-link" href="{{ url_for('manage_conversations') }}">All conversations →</a></div></section>
+{% endblock %}
